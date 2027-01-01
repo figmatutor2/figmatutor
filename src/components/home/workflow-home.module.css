@@ -112,11 +112,19 @@
   color: var(--muted);
   letter-spacing: var(--tracking-title);
 }
-/* 모바일 전용 툴 아이콘 그리드 (데스크톱은 FloatingIcons) */
+/* 데스크톱 전용: 버튼 줄이 착지할 때 터져 나와 글자 주변에 떠 있는 툴 아이콘. 히어로 전체를 덮고 글자 뒤에 둔다 */
+.explodingStack {
+  position: absolute;
+  inset: 0;
+}
+/* 모바일 전용 툴 아이콘 그리드 (데스크톱은 ExplodingToolStack) */
 .toolStack {
   display: none;
 }
 @media (max-width: 767px) {
+  .explodingStack {
+    display: none;
+  }
   .toolStack {
     display: flex;
     justify-content: center;
@@ -426,7 +434,7 @@
 }
 .contactButton {
   background: var(--color-on-dark);
-  color: var(--accent);
+  color: var(--color-on-action);
   padding: 0 var(--spacing-xl);
   margin-top: var(--spacing-xl);
 }

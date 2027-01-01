@@ -16,18 +16,18 @@
 .logo {
   display: inline-flex;
   align-items: center;
-  min-height: 28.252px;
+  min-height: 20px;
 }
 .logo img {
-  width: 164px;
-  height: 28.252px;
+  width: 115px;
+  height: auto;
 }
 .details {
   display: flex;
   flex-wrap: wrap;
   gap: var(--spacing-xs) var(--spacing-md);
   margin: 0;
-  font-size: var(--text-body-md);
+  font-size: var(--text-fine);
   line-height: var(--leading-snug);
 }
 .details > div {
@@ -87,7 +87,7 @@
 }
 .copyright {
   color: var(--color-muted);
-  font-size: var(--text-small);
+  font-size: var(--text-fine);
   line-height: var(--leading-normal);
 }
 @media (max-width: 1100px) {
@@ -99,7 +99,6 @@
   }
   .details {
     display: block;
-    font-size: var(--text-body);
   }
   .details > div,
   .details dt,
