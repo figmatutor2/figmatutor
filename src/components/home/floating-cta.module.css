@@ -1,4 +1,4 @@
-/* Circle and badge sizes are tuned so "4기 알림 신청" fits inside the 100px circle (desktop and mobile). */
+/* Circle and badge sizes are tuned so "5기 얼리버드" fits inside the 100px circle (desktop and mobile). */
 .cta {
   position: fixed;
   z-index: 40;
@@ -13,7 +13,7 @@
   height: 100px;
   border-radius: var(--radius-full);
   background: var(--color-action);
-  color: var(--color-on-dark);
+  color: var(--color-on-action);
   text-align: center;
   box-shadow: var(--shadow-float);
   transition:
