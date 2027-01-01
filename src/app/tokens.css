@@ -68,6 +68,7 @@
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
   --text-hero: clamp(28px, 5.4vw, 60px);
+  --text-hero-sm: clamp(30px, 9vw, 38px); /* 모바일 히어로 헤드라인. 가장 긴 문구가 한 줄에 들어가는 크기 */
   --text-page-title: clamp(32px, 4.5vw, 56px);
   --text-display: clamp(28px, 3vw, 40px);
   --text-display-contact: clamp(28px, 4vw, 48px);

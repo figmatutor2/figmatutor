@@ -1,10 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
-// 데스크톱: ExplodingToolStack (Figma "Apps-explosion" 인터랙션), 모바일: ToolStackGrid.
+// 데스크톱 전용: ExplodingToolStack (Figma "Apps-explosion" 인터랙션). 모바일에서는 보여주지 않는다.
 // 로고 출처: GitHub·Claude Code·Figma·Cursor·Supabase·Vercel·Instagram·YouTube는 simple-icons(CC0),
 // Codex는 openai.com 공식 마크, Higgsfield는 higgsfield.ai 공식 로고, Orca는 Orca 앱 번들의 logo.svg.
 // 브랜드 고유색(hex)은 DESIGN.md 예외 규칙에 따름. 검정 계열 로고는 --color-ink를 쓴다.
@@ -461,51 +461,5 @@ export function ExplodingToolStack({
         </div>
       ))}
     </div>
-  );
-}
-
-/** 모바일(767px 이하)용: 버튼 아래 한 줄에 4개씩, 남는 줄은 가운데 정렬. 위아래로 아주 약하게만 움직인다.
- *  바깥 여백·정렬·표시 여부는 부모(CSS 모듈)에서 정한다. 기존 CSS가 레이어 밖이라 Tailwind 여백 유틸리티를 덮기 때문. */
-export function ToolStackGrid({
-  icons = toolStackIcons,
-  className,
-}: {
-  icons?: FloatingIcon[];
-  className?: string;
-}) {
-  const reduceMotion = useReducedMotion();
-  return (
-    <ul
-      aria-label="다루는 툴"
-      className={cn(
-        "flex max-w-[calc(var(--spacing-xxl)*4+var(--spacing-sm)*3)] list-none flex-wrap justify-center gap-[var(--spacing-sm)] p-0",
-        className,
-      )}
-    >
-      {icons.map((iconData, index) => (
-        <motion.li
-          key={iconData.id}
-          className="flex size-[var(--spacing-xxl)] items-center justify-center rounded-[var(--radius-lg)] border border-[var(--color-line-soft)] bg-[var(--color-canvas)]"
-          animate={reduceMotion ? undefined : { y: [0, -4, 0, 4, 0] }}
-          transition={{
-            duration: 4 + ((index * 37) % 20) / 10,
-            delay: index * 0.15,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        >
-          <svg
-            viewBox={iconData.viewBox}
-            fill="currentColor"
-            role="img"
-            aria-label={iconData.label}
-            className={iconData.wide ? "size-[var(--spacing-xl)]" : "size-[var(--spacing-lg)]"}
-            style={{ color: iconData.color ?? "var(--color-ink)" }}
-          >
-            <LogoPaths iconData={iconData} />
-          </svg>
-        </motion.li>
-      ))}
-    </ul>
   );
 }

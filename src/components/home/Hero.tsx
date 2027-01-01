@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion, type TargetAndTransition, type Transition } from "motion/react";
-import { ExplodingToolStack, ToolStackGrid } from "@/components/ui/floating-icons";
+import { ExplodingToolStack } from "@/components/ui/floating-icons";
 import { CONTACT_URL } from "./contact";
 import { TitlePeriod } from "./TitlePeriod";
 import styles from "./workflow-home.module.css";
@@ -45,14 +45,11 @@ export function Hero() {
           </motion.span>
         </h1>
         <motion.p className={styles.intro} initial={hidden} {...rise(2, reduceMotion)}>
-          반복 업무는 줄이고, 중요한 판단에 집중하도록.<br />여러분과 팀의 실제 업무에 맞춰 배우고, 바로 적용합니다.
+          <span className={styles.introLead}>반복 업무는 줄이고, 중요한 판단에 집중하도록.<br /></span>여러분과 팀의 실제 업무에 맞춰 배우고, 바로 적용합니다.
         </motion.p>
         <motion.div className={styles.actions} initial={hidden} {...rise(3, reduceMotion)}>
           <a className={styles.primary} href={CONTACT_URL}>교육·컨설팅 문의</a>
           <a className={styles.secondary} href="#programs">교육 프로그램 살펴보기</a>
-        </motion.div>
-        <motion.div className={styles.toolStack} initial={hidden} {...rise(3, reduceMotion)}>
-          <ToolStackGrid />
         </motion.div>
       </div>
     </section>

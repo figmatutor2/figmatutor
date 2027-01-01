@@ -117,18 +117,10 @@
   position: absolute;
   inset: 0;
 }
-/* 모바일 전용 툴 아이콘 그리드 (데스크톱은 ExplodingToolStack) */
-.toolStack {
-  display: none;
-}
+/* 모바일에서는 툴 아이콘을 보여주지 않는다. 글자에 집중 */
 @media (max-width: 767px) {
   .explodingStack {
     display: none;
-  }
-  .toolStack {
-    display: flex;
-    justify-content: center;
-    margin-top: var(--spacing-xl);
   }
 }
 .actions {
@@ -463,6 +455,29 @@
     font-size: var(--text-display-sm);
   }
 }
+/* 모바일 히어로: 아이콘 없이 글자가 주인공. 헤드라인을 키우고 첫 화면 가운데에 둔다 */
+@media (max-width: 767px) {
+  .hero {
+    min-height: 88svh;
+    padding-block: var(--spacing-5xl) var(--spacing-section-sm);
+  }
+  .heroTitle {
+    font-size: var(--text-hero-sm);
+  }
+  .heroSubjects {
+    margin-top: var(--spacing-xxs);
+  }
+  /* 문장 사이 줄바꿈은 유지하고, 한 줄에 안 들어가는 문장은 길이를 맞춰 나눈다 */
+  .intro {
+    margin-top: var(--spacing-lg);
+    font-size: var(--text-body-md);
+    text-wrap: balance;
+  }
+  /* 모바일에서는 소개글 첫 문장을 생략하고 둘째 문장만 보여준다 */
+  .introLead {
+    display: none;
+  }
+}
 @media (max-width: 900px) {
   .program {
     grid-template-columns: 35px 1fr;
@@ -488,13 +503,6 @@
   .resources,
   .contact {
     padding-inline: var(--gutter-sm);
-  }
-  .hero {
-    min-height: auto;
-    padding-block: var(--spacing-hero-top-sm) var(--spacing-section-sm);
-  }
-  .intro {
-    font-size: var(--text-body);
   }
   .actions {
     gap: var(--spacing-sm);
