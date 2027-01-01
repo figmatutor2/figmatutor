@@ -56,6 +56,25 @@
   font-size: var(--text-body-md);
   transition: border-color var(--duration-fast) ease;
 }
+/* 드롭다운: 브라우저 기본 화살표는 안쪽 여백을 무시하고 테두리에 붙으므로 끄고,
+   입력칸 안쪽 여백(--spacing-md) 안에 아이콘을 직접 둔다 */
+.selectWrap {
+  position: relative;
+}
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: calc(var(--spacing-md) + 20px + var(--spacing-sm));
+  cursor: pointer;
+}
+.selectIcon {
+  position: absolute;
+  top: 50%;
+  right: var(--spacing-md);
+  transform: translateY(-50%);
+  color: var(--color-muted);
+  pointer-events: none;
+}
 .field textarea {
   resize: vertical;
   line-height: var(--leading-normal);
