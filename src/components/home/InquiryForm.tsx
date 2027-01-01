@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { TitlePeriod } from "./TitlePeriod";
 import styles from "./inquiry-form.module.css";
+import { ChevronDown } from "lucide-react";
 
 type Status = "idle" | "sending" | "success" | "error";
 
@@ -99,13 +100,16 @@ export function InquiryForm() {
                 6. 수업 자료는 맞춤형 예제로 제작 및 진행됩니다. 맞춤형 제작이
                 필요하신가요?
               </span>
-              <select name="custom_examples" required defaultValue="">
-                <option value="" disabled>
-                  선택해주세요
-                </option>
-                <option value="네">네</option>
-                <option value="아니오">아니오</option>
-              </select>
+              <div className={styles.selectWrap}>
+                <select name="custom_examples" required defaultValue="">
+                  <option value="" disabled>
+                    선택해주세요
+                  </option>
+                  <option value="네">네</option>
+                  <option value="아니오">아니오</option>
+                </select>
+                <ChevronDown size={20} aria-hidden="true" className={styles.selectIcon} />
+              </div>
             </label>
             <label className={styles.field}>
               <span>
