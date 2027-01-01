@@ -46,6 +46,8 @@
 .field select,
 .field textarea {
   width: 100%;
+  /* 세로 flex 안에서 기본 최소 너비(날짜 칸 등)가 부모를 넘지 않게 */
+  min-width: 0;
   min-height: var(--size-button);
   padding: var(--spacing-sm) var(--spacing-md);
   border: 1px solid var(--color-line);
@@ -55,6 +57,18 @@
   font: inherit;
   font-size: var(--text-body-md);
   transition: border-color var(--duration-fast) ease;
+}
+/* iOS Safari의 날짜 칸은 기본 모양일 때 자체 너비를 가져 오른쪽으로 넘치고 값이 가운데 정렬된다.
+   iOS에서만 기본 모양을 끄고 다른 칸과 같은 너비·왼쪽 정렬로 맞춘다(탭하면 날짜 선택기는 그대로 열린다) */
+@supports (-webkit-touch-callout: none) {
+  .field input[type="date"] {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+  }
+}
+.field input[type="date"]::-webkit-date-and-time-value {
+  text-align: left;
 }
 /* 드롭다운: 브라우저 기본 화살표는 안쪽 여백을 무시하고 테두리에 붙으므로 끄고,
    입력칸 안쪽 여백(--spacing-md) 안에 아이콘을 직접 둔다 */

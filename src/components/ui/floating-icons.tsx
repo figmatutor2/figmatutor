@@ -147,6 +147,8 @@ const RESTITUTION = 0.6; // 충돌 때 남는 속도 비율
 const PUSH_RADIUS = 120; // 마우스가 미는 범위(px)
 const PUSH_FORCE = 450; // 마우스가 미는 세기. 타일이 커서 밑에서 달아나 버리면 집을 수 없으니 살짝만 민다
 const PARALLAX = 22; // 마우스 시차 최대 이동(px)
+const BUMP_UP = 240; // 글자가 닿을 때 위로 튀는 속도(px/s)
+const BUMP_OUT = 130; // 글자가 닿을 때 바깥으로 밀리는 속도(px/s). 가까운 타일일수록 세다
 
 type Body = {
   x: number;
@@ -176,14 +178,17 @@ const smoothstep = (value: number) => {
 };
 
 /** 데스크톱용. 히어로 전체를 덮는 장식 레이어(글자 뒤). 위치·표시 여부는 부모(CSS 모듈)에서 정한다.
- *  impactAt: 글자가 자리 잡는 시각(초). 이때 터진다. */
+ *  enterAt: 타일이 궤도로 모이기 시작하는 시각(초).
+ *  bumps: 글자가 바닥에 닿는 시각(초)과 세기(0~1). 이때 타일이 충격을 받아 살짝 튀었다가 궤도로 돌아온다. */
 export function ExplodingToolStack({
   icons = toolStackIcons,
-  impactAt,
+  enterAt,
+  bumps = [],
   className,
 }: {
   icons?: FloatingIcon[];
-  impactAt: number;
+  enterAt: number;
+  bumps?: { at: number; strength: number }[];
   className?: string;
 }) {
   const reduceMotion = useReducedMotion() ?? false;
@@ -283,7 +288,9 @@ export function ExplodingToolStack({
     };
 
     // ── 물리 계산 ──
-    const startAt = performance.now() + impactAt * 1000;
+    const mountedAt = performance.now();
+    const startAt = mountedAt + enterAt * 1000;
+    const pendingBumps = bumps.map((bump) => ({ at: mountedAt + bump.at * 1000, strength: bump.strength }));
     let started = false;
     let last = performance.now();
     let frame = 0;
@@ -315,6 +322,20 @@ export function ExplodingToolStack({
             vx: ((-x / distance) * 0.6 + (-y / distance) * ring.direction) * speed,
             vy: ((-y / distance) * 0.6 + (x / distance) * ring.direction) * speed,
           });
+        });
+      }
+
+      // 글자가 닿는 순간: 위로 튀고, 가운데(글자)에서 가까운 타일일수록 바깥으로 더 밀린다
+      while (pendingBumps.length > 0 && now >= pendingBumps[0].at) {
+        const { strength } = pendingBumps.shift()!;
+        const reach = Math.hypot(width, height) / 2 || 1;
+        bodies.forEach((body, index) => {
+          if (seconds < body.delay || index === grabbed) return;
+          const distance = Math.hypot(body.x, body.y) || 1;
+          const near = 1 - Math.min(1, distance / reach);
+          const jitter = 0.75 + noise(index, 7) * 0.5;
+          body.vx += (body.x / distance) * BUMP_OUT * (0.4 + near) * strength * jitter;
+          body.vy += ((body.y / distance) * BUMP_OUT * (0.4 + near) - BUMP_UP) * strength * jitter;
         });
       }
 
@@ -435,7 +456,7 @@ export function ExplodingToolStack({
       window.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointerup", onUp);
     };
-  }, [icons, impactAt, reduceMotion]);
+  }, [icons, enterAt, bumps, reduceMotion]);
 
   return (
     <div ref={containerRef} aria-hidden="true" className={cn("pointer-events-none", className)}>
